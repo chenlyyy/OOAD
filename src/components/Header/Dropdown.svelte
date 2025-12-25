@@ -1,6 +1,6 @@
 <script>
 	import game from '@sudoku/game';
-	import { validateSencode } from '@sudoku/sencode';
+	import { validateInput } from '@sudoku/sencode';
 	import { modal } from '@sudoku/stores/modal';
 	import { slide, fade } from 'svelte/transition';
 	import { DIFFICULTIES, DROPDOWN_DURATION, DIFFICULTY_CUSTOM } from '@sudoku/constants';
@@ -39,21 +39,22 @@
 	}
 
 	function handleEnterCode() {
-		dropdownVisible = false;
-		game.pause();
+  dropdownVisible = false;
+  game.pause();
 
-		modal.show('prompt', {
-			title: 'Enter Code',
-			text: 'Please enter the code of the Sudoku puzzle you want to play:',
-			fontMono: true,
-			button: 'Start',
-			onHide: game.resume,
-			callback: (value) => {
-				game.startCustom(value);
-			},
-			validate: validateSencode
-		});
-	}
+  modal.show('prompt', {
+    title: 'Enter Code or URL', // 修改标题：提示支持URL
+    // 修改提示文本：明确支持的输入格式
+    text: 'Please enter:\n- Sudoku code\n- 81-digit number string\n- URL with "bd" parameter (e.g. sudokuwiki.org/...)',
+    fontMono: true,
+    button: 'Start',
+    onHide: game.resume,
+    callback: (value) => {
+      game.startCustom(value); // 直接传递输入值（由game处理解析）
+    },
+    validate: validateInput // 用新的验证函数替代原有validateSencode
+  });
+}
 
 	function showDropdown() {
 		dropdownVisible = true;
