@@ -43,9 +43,9 @@
   game.pause();
 
   modal.show('prompt', {
-    title: 'Enter Code or URL', // 修改标题：提示支持URL
+    title: 'Enter Code', // 修改标题：提示支持URL
     // 修改提示文本：明确支持的输入格式
-    text: 'Please enter:\n- Sudoku code\n- 81-digit number string\n- URL with "bd" parameter (e.g. sudokuwiki.org/...)',
+    text: 'Please enter the code of the Sudoku puzzle you want to play:',
     fontMono: true,
     button: 'Start',
     onHide: game.resume,
