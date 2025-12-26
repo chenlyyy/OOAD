@@ -43,16 +43,15 @@
   game.pause();
 
   modal.show('prompt', {
-    title: 'Enter Code', // 修改标题：提示支持URL
-    // 修改提示文本：明确支持的输入格式
+    title: 'Enter Code', 
     text: 'Please enter the code of the Sudoku puzzle you want to play:',
     fontMono: true,
     button: 'Start',
     onHide: game.resume,
     callback: (value) => {
-      game.startCustom(value); // 直接传递输入值（由game处理解析）
+      game.startCustom(value); 
     },
-    validate: validateInput // 用新的验证函数替代原有validateSencode
+    validate: validateInput 
   });
 }
 

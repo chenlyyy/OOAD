@@ -16,23 +16,20 @@ function handleHint() {
     const x = $cursor.x;
     const y = $cursor.y;
     
-    // 初始化已使用数字集合
     const usedNumbers = new Set();
 
-    // 1. 检查当前行已使用数字
+
     for (let col = 0; col < 9; col++) {
       const val = $userGrid[y][col];
       if (val !== 0) usedNumbers.add(val);
     }
 
-    // 2. 检查当前列已使用数字
-    for (let row = 0; row < 9; row++) {
+        for (let row = 0; row < 9; row++) {
       const val = $userGrid[row][x];
       if (val !== 0) usedNumbers.add(val);
     }
 
-    // 3. 检查3x3小格子已使用数字
-    const boxStartX = Math.floor(x / 3) * 3;
+      const boxStartX = Math.floor(x / 3) * 3;
     const boxStartY = Math.floor(y / 3) * 3;
     for (let row = boxStartY; row < boxStartY + 3; row++) {
       for (let col = boxStartX; col < boxStartX + 3; col++) {
@@ -41,21 +38,20 @@ function handleHint() {
       }
     }
 
-    // 计算可能的数字（1-9中未被使用的）
-    const possibleNumbers = [];
+        const possibleNumbers = [];
     for (let num = 1; num <= 9; num++) {
       if (!usedNumbers.has(num)) {
         possibleNumbers.push(num);
       }
     }
 
-    // 清除当前格子之前的候选数，添加新候选数
+    
     candidates.clear($cursor);
     possibleNumbers.forEach(num => {
       candidates.add($cursor, num);
     });
 
-    // 消耗一个提示次数
+    
     hints.useHint();
   }
 }
