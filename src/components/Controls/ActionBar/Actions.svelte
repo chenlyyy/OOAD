@@ -17,10 +17,10 @@ let usedStrategies = [];
 
 
 function handleSolve() {
- console.log("11111");
 
     if (!$userGrid) return;
-    const result = solver.runPipeline($userGrid);
+    const transposedGrid = $userGrid[0].map((_, colIndex) => $userGrid.map(row => row[colIndex]));
+    const result = solver.runPipeline(transposedGrid);
     solverLogs = result.operations;
 
 
@@ -34,21 +34,34 @@ console.log('策略：', usedStrategies);
             if ($userGrid[y][x] === 0) {
                 const pos = { x, y };
                 candidates.clear(pos); 
-                [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(num => {
+                result.finalGrid.getCandidatesSet(x, y).forEach(num => {
                     candidates.add(pos, num);
                 });
             }
         }
     }
 
-    if (solverLogs.length > 0) {
-        solverLogs.forEach(op => {
-            candidates.remove({ x: op.col, y: op.row }, op.val);
-        });
-        console.log("Solver applied operations:", solverLogs.length);
+    if (result.finalGrid.isStepped()) {
+      let cellFilled = false;
+        for (let y = 0; y < 9; y++) {
+          for (let x = 0; x < 9; x++) {
+              if ($userGrid[y][x] === 0 && result.finalGrid.getCandidatesSet(x, y).size === 1) {
+                const pos = { x, y };
+                cursor.set(x, y); 
+                userGrid.set(pos, result.finalGrid.getCandidates(x, y)[0]);
+                console.log(`Solver filled cell at (${x}, ${y}) with ${result.finalGrid.getCandidates(x, y)[0]}`);
+                cellFilled = true;
+                break;
+              }
+          }
+          if (cellFilled) {
+            break;
+          }
+      }
+        console.log(`Solver stepped by ${solverLogs.length} operations`);
         isBacktrackEnabled.set(true);
     } else {
-        console.log("Solver found no eliminations.");
+        console.log(`Solver terminated after ${solverLogs.length} operations without taking a step`);
     }
 }
 

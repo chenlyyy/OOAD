@@ -1,15 +1,18 @@
 import { SolverEngine } from './SolverEngine.js';
-import { SudokuGrid } from './SudokuCandidateGrid.js';
+import { CandidateGrid } from './SudokuCandidateGrid.js';
 
 export class SolverTester {
     constructor() {
         this.engine = new SolverEngine();
     }
 
- 
+    /**
+     * @param {number[][]} simpleGrid 
+     * @returns {Object} 
+     */
     runTest(simpleGrid) {
         console.time("SolverTimer");
-
+        
         let currentGrid = this._initializeGrid(simpleGrid);
         
         const history = [];
@@ -25,8 +28,9 @@ export class SolverTester {
 
             if (result.operations.length === 0) {
                 isStuck = true;
-                break; 
+                break;
             }
+
             const roundSummary = {
                 round: round,
                 opsCount: result.operations.length,
@@ -42,6 +46,7 @@ export class SolverTester {
                 console.log(`  > ${op.strategy}: R${op.row+1}C${op.col+1} 删除 ${op.val}`);
             });
             if (result.operations.length > 3) console.log("  ... (更多)");
+
             currentGrid = result.finalGrid;
             round++;
         }
@@ -49,6 +54,7 @@ export class SolverTester {
         console.timeEnd("SolverTimer");
         console.log("\n=== 最终盘面 ===");
         this._printGrid(currentGrid);
+
         return {
             success: currentGrid.isSolved(),
             status: isStuck ? "STUCK" : "SOLVED",
@@ -58,6 +64,7 @@ export class SolverTester {
             finalGrid: currentGrid
         };
     }
+
 
     _initializeGrid(simpleGrid) {
         const matrix = [];
@@ -73,7 +80,7 @@ export class SolverTester {
             }
             matrix.push(rowSets);
         }
-        return new SudokuGrid(matrix);
+        return new CandidateGrid(matrix);
     }
 
     _printGrid(grid) {

@@ -4,7 +4,7 @@ import { EliminationOp } from '../types.js';
 
 export class SimpleSolver extends BaseSolver {
     constructor() {
-        super("Naked Single (唯余法)");
+        super("Naked Single");
     }
 
 
@@ -55,7 +55,7 @@ export class SimpleSolver extends BaseSolver {
             for (let j = 0; j < 3; j++) {
                 const targetR = startR + i;
                 const targetC = startC + j;
-                if (targetR !== r && targetC !== c) {
+                if (targetR !== r || targetC !== c) {
                     if (grid.removeCandidate(targetR, targetC, val)) {
                         ops.push(new EliminationOp(targetR, targetC, val, this.name));
                         changed = true;

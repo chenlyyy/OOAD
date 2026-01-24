@@ -1,13 +1,17 @@
-
-import { SudokuGrid } from './SudokuCandidateGrid.js';
+import { CandidateGrid } from './SudokuCandidateGrid.js';
 import { SolverResult } from './types.js';
 
+// Strategy imports
 import { SimpleSolver } from './strategies/SimpleSolver.js';
 import { NakedGroupSolver } from './strategies/NakedGroupSolver.js';
 import { XWingSolver } from './strategies/XWingSolver.js';
 
 export class SolverEngine {
     constructor() {
+        /**
+         * Strategy registry
+         * The order of the array determines the execution priority
+         */
         this.strategies = [
             new SimpleSolver(),
             new NakedGroupSolver(2, "Naked Pair"),
@@ -15,19 +19,29 @@ export class SolverEngine {
         ];
     }
 
+    /**
+     * @param {number[][][] | CandidateGrid} inputGrid
+     * @returns {SolverResult}
+     */
     runPipeline(inputGrid) {
         let workingGrid;
         
-        if (inputGrid instanceof SudokuGrid) {
+        if (inputGrid instanceof CandidateGrid) {
             workingGrid = inputGrid.clone();
         } else {
-            workingGrid = SudokuGrid.fromRawData(inputGrid);
+            workingGrid = CandidateGrid.fromRawData(inputGrid);
         }
 
         const allOperations = [];
+        workingGrid.resetStepped();
         for (const strategy of this.strategies) {
+            
+            if (workingGrid.isStepped()) {
+                break;
+            }
 
             const ops = strategy.solve(workingGrid);
+
             if (ops && ops.length > 0) {
                 for (const op of ops) {
                     if (!op.strategy) {
@@ -39,9 +53,10 @@ export class SolverEngine {
             
 
         }
+
         return new SolverResult(
-            workingGrid,    
-            allOperations,
+            workingGrid,   
+            allOperations,  
             workingGrid.isSolved()
         );
     }
