@@ -12,7 +12,7 @@ export class BaseSolver {
 
     /**
      * 策略执行入口（模板方法）
-     * @param {import('./SudokuCandidateGrid').SudokuGrid} grid - 可变对象，策略将直接修改此对象
+     * @param {import('./SudokuCandidateGrid').CandidateGrid} grid - 可变对象，策略将直接修改此对象
      * @returns {import('./types').EliminationOp[]} - 返回本策略产生的所有操作记录
      */
     solve(grid) {
@@ -26,7 +26,7 @@ export class BaseSolver {
     /**
      * 【抽象方法】核心算法逻辑
      * 子类需实现：分析 grid -> 调用 removeCandidate 修改 -> 返回操作日志
-     * @param {import('./SudokuCandidateGrid').SudokuGrid} grid 
+     * @param {import('./SudokuCandidateGrid').CandidateGrid} grid 
      * @returns {import('./types').EliminationOp[]}
      */
     solveCore(grid) {

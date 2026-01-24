@@ -30,10 +30,10 @@ jobs:
         run: npm run build
 
       - name: CNAME 🧾
-        run: echo sudoku.jonasgeiler.com > dist/CNAME
+        run: echo sudoku.undeflned.xyz > dist/CNAME
 
       - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@v4.6.1
+        uses: JamesIves/github-pages-deploy-action@v4.8.0
         with:
           folder: dist
           git-config-name: github-actions[bot]

@@ -2,7 +2,7 @@
  * src/solver/SolverEngine.js
  * 求解引擎：管理并串行执行所有注册的算法策略
  */
-import { SudokuGrid } from './SudokuCandidateGrid.js';
+import { CandidateGrid } from './SudokuCandidateGrid.js';
 import { SolverResult } from './types.js';
 
 // 导入具体策略
@@ -26,7 +26,7 @@ export class SolverEngine {
 
     /**
      * 执行完整求解流水线
-     * @param {number[][][] | SudokuGrid} inputGrid - 原始盘面数据
+     * @param {number[][][] | CandidateGrid} inputGrid - 原始盘面数据
      * @returns {SolverResult}
      */
     runPipeline(inputGrid) {
@@ -34,19 +34,24 @@ export class SolverEngine {
         // 确保输入的原始数据绝对安全，不被由于引用传递导致的副作用修改
         let workingGrid;
         
-        if (inputGrid instanceof SudokuGrid) {
+        if (inputGrid instanceof CandidateGrid) {
             workingGrid = inputGrid.clone();
         } else {
             // 兼容直接传入原始数组的情况
-            workingGrid = SudokuGrid.fromRawData(inputGrid);
+            workingGrid = CandidateGrid.fromRawData(inputGrid);
         }
 
         const allOperations = [];
 
         // 2. 执行阶段：串行流水线
         // 每个策略基于上一个策略修改后的状态继续工作
+        workingGrid.resetStepped();
         for (const strategy of this.strategies) {
             
+            if (workingGrid.isStepped()) {
+                break;
+            }
+
             // 策略执行：原地修改 workingGrid，并返回修改日志
             const ops = strategy.solve(workingGrid);
 

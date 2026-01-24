@@ -53,7 +53,7 @@ export class NakedGroupSolver extends BaseSolver {
 
     /**
      * 处理单个单元 (Unit)
-     * @param {import('../SudokuCandidateGrid.js').SudokuGrid} grid 
+     * @param {import('../SudokuCandidateGrid.js').CandidateGrid} grid 
      * @param {Array<{r:number, c:number}>} unitCells - 该单元包含的9个格子坐标
      * @param {EliminationOp[]} ops - 收集操作结果
      */

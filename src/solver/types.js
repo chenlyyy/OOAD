@@ -28,7 +28,7 @@ export class EliminationOp {
  */
 export class SolverResult {
     /**
-     * @param {import('./SudokuCandidateGrid').SudokuGrid} finalGrid - 处理完毕后的盘面对象
+     * @param {import('./SudokuCandidateGrid').CandidateGrid} finalGrid - 处理完毕后的盘面对象
      * @param {EliminationOp[]} operations - 按执行顺序排列的操作日志
      * @param {boolean} isSolved - 盘面是否已完全解开（每格仅剩1个候选数）
      */

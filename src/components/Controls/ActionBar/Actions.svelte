@@ -11,46 +11,57 @@ import { gamePaused } from '@sudoku/stores/game';
 import { SolverEngine } from '../../../solver/SolverEngine'; //
 
 
-const solver = new SolverEngine(); // 初始化引擎
-let solverLogs = []; // 用于存储推理步骤
+const solver = new SolverEngine(); 
+let solverLogs = []; 
+let usedStrategies = [];
 
 
 function handleSolve() {
-    // 1. 基础检查
-    if (!$userGrid) return;
 
-    // 2. 运行求解器获取消除建议
-    const result = solver.runPipeline($userGrid);
+    if (!$userGrid) return;
+    const transposedGrid = $userGrid[0].map((_, colIndex) => $userGrid.map(row => row[colIndex]));
+    const result = solver.runPipeline(transposedGrid);
     solverLogs = result.operations;
 
-    // 3. 初始化所有空格的候选数 (1-9)
-    // 因为 Solver 是做减法，必须先有数据才能“移除”
+
+const allOperations = result.operations.map(op => op.strategy);
+usedStrategies = [...new Set(allOperations)].sort();
+console.log('策略：', usedStrategies);
+
+ console.log(result);
     for (let y = 0; y < 9; y++) {
         for (let x = 0; x < 9; x++) {
-            // 如果是空格 (0)
             if ($userGrid[y][x] === 0) {
                 const pos = { x, y };
-                // 先清除旧数据，再填入 1-9
                 candidates.clear(pos); 
-                [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(num => {
-                    // 这里利用您已有的 add 方法逻辑，或者是循环调用
-                    // 注意：如果您的 add 是开关逻辑，请确保初始化是干净的
+                result.finalGrid.getCandidatesSet(x, y).forEach(num => {
                     candidates.add(pos, num);
                 });
             }
         }
     }
 
-    // 4. 执行消除操作
-    if (solverLogs.length > 0) {
-        solverLogs.forEach(op => {
-            // 确保传入的格式与 candidates.js 定义的一致：{x, y}
-            candidates.remove({ x: op.col, y: op.row }, op.val);
-        });
-        console.log("Solver applied operations:", solverLogs.length);
+    if (result.finalGrid.isStepped()) {
+      let cellFilled = false;
+        for (let y = 0; y < 9; y++) {
+          for (let x = 0; x < 9; x++) {
+              if ($userGrid[y][x] === 0 && result.finalGrid.getCandidatesSet(x, y).size === 1) {
+                const pos = { x, y };
+                cursor.set(x, y); 
+                userGrid.set(pos, result.finalGrid.getCandidates(x, y)[0]);
+                console.log(`Solver filled cell at (${x}, ${y}) with ${result.finalGrid.getCandidates(x, y)[0]}`);
+                cellFilled = true;
+                break;
+              }
+          }
+          if (cellFilled) {
+            break;
+          }
+      }
+        console.log("Solver stepped by operations:", solverLogs.length);
         isBacktrackEnabled.set(true);
     } else {
-        console.log("Solver found no eliminations.");
+        console.log("Solver did not step.");
     }
 }
 
@@ -153,7 +164,6 @@ function handleHint() {
 <span class="badge tracking-tighter" class:badge-primary={$notes}>{$notes ? 'ON' : 'OFF'}</span>
 </button>
 
-<div class="action-buttons space-x-3">
     <button class="btn btn-round" on:click={handleSolve} title="自动推理">
         <svg class="icon-outline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -162,7 +172,20 @@ function handleHint() {
 </div>
 
 
-</div>
+{#if usedStrategies.length > 0}
+  <div>
+    <span>求解策略：</span>
+    <span>
+      {#each usedStrategies as strategy, index}
+        {strategy}{index < usedStrategies.length - 1 ? '->' : ''}
+      {/each}
+    </span>
+  </div>
+{/if}
+
+
+
+
 
 <style>
 .action-buttons {

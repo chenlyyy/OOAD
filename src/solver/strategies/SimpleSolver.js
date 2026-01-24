@@ -7,11 +7,11 @@ import { EliminationOp } from '../types.js';
  */
 export class SimpleSolver extends BaseSolver {
     constructor() {
-        super("Naked Single (唯余法)");
+        super("Naked Single");
     }
 
     /**
-     * @param {import('../SudokuCandidateGrid.js').SudokuGrid} grid 
+     * @param {import('../SudokuCandidateGrid.js').CandidateGrid} grid 
      * @returns {EliminationOp[]}
      */
     solveCore(grid) {

@@ -3,18 +3,19 @@
  * 领域模型：封装 9x9 数独盘面的状态与行为
  * 内部使用 Set 矩阵存储，提供 O(1) 的候选数增删效率
  */
-export class SudokuGrid {
+export class CandidateGrid {
     /**
      * @param {Array<Array<Set<number>>>} matrix - 9x9 的 Set 矩阵
      */
     constructor(matrix) {
         this.matrix = matrix;
+        this.stepped = false;
     }
 
     /**
      * 静态工厂：从原始数据（如 API 或 Store 数据）构建 Grid 对象
      * @param {number[][][]} rawData - 9x9xN 的三维数组，表示每个格子的候选数列表
-     * @returns {SudokuGrid}
+     * @returns {CandidateGrid}
      */
     static fromRawData(rawData) {
     const matrix = rawData.map(row => 
@@ -34,20 +35,20 @@ export class SudokuGrid {
             return new Set([1, 2, 3, 4, 5, 6, 7, 8, 9]);
         })
     );
-    return new SudokuGrid(matrix);
+    return new CandidateGrid(matrix);
 }
 
     /**
      * 深拷贝当前盘面
      * 用于在流水线开始时创建副本，确保不产生副作用污染原始输入
-     * @returns {SudokuGrid}
+     * @returns {CandidateGrid}
      */
     clone() {
         // Set 是引用类型，必须遍历重新实例化
         const newMatrix = this.matrix.map(row => 
             row.map(set => new Set(set))
         );
-        return new SudokuGrid(newMatrix);
+        return new CandidateGrid(newMatrix);
     }
 
     /**
@@ -61,6 +62,9 @@ export class SudokuGrid {
         const candidates = this.matrix[row][col];
         if (candidates.has(value)) {
             candidates.delete(value);
+            if (candidates.size === 1) {
+                this.stepped = true;
+            }
             return true;
         }
         return false;
@@ -100,5 +104,11 @@ export class SudokuGrid {
             }
         }
         return true;
+    }
+    isStepped() {
+        return this.stepped;
+    }
+    resetStepped() {
+        this.stepped = false;
     }
 }

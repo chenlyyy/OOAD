@@ -1,5 +1,5 @@
 import { SolverEngine } from './SolverEngine.js';
-import { SudokuGrid } from './SudokuCandidateGrid.js';
+import { CandidateGrid } from './SudokuCandidateGrid.js';
 
 /**
  * 求解测试器 (Test Runner)
@@ -21,7 +21,7 @@ export class SolverTester {
     runTest(simpleGrid) {
         console.time("SolverTimer");
         
-        // 1. 初始化：将简单数字矩阵转换为复杂的 SudokuGrid 
+        // 1. 初始化：将简单数字矩阵转换为复杂的 CandidateGrid 
         let currentGrid = this._initializeGrid(simpleGrid);
         
         const history = [];
@@ -83,7 +83,7 @@ export class SolverTester {
     // === 内部辅助方法 ===
 
     /**
-     * 将简单的 0-9 矩阵转换为 SudokuGrid 需要的 Candidates Set 矩阵
+     * 将简单的 0-9 矩阵转换为 CandidateGrid 需要的 Candidates Set 矩阵
      * 逻辑：
      * - 如果是 1-9：Set 只包含该数字
      * - 如果是 0：Set 包含 1-9 所有数字
@@ -102,7 +102,7 @@ export class SolverTester {
             }
             matrix.push(rowSets);
         }
-        return new SudokuGrid(matrix);
+        return new CandidateGrid(matrix);
     }
 
     /**
