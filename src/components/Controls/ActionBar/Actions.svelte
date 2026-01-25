@@ -19,8 +19,7 @@ let usedStrategies = [];
 function handleSolve() {
 
     if (!$userGrid) return;
-    const transposedGrid = $userGrid[0].map((_, colIndex) => $userGrid.map(row => row[colIndex]));
-    const result = solver.runPipeline(transposedGrid);
+    const result = solver.runPipeline($userGrid);
     solverLogs = result.operations;
 
 
@@ -34,7 +33,7 @@ console.log('策略：', usedStrategies);
             if ($userGrid[y][x] === 0) {
                 const pos = { x, y };
                 candidates.clear(pos); 
-                result.finalGrid.getCandidatesSet(x, y).forEach(num => {
+                result.finalGrid.getCandidatesSet(y, x).forEach(num => {
                     candidates.add(pos, num);
                 });
             }
@@ -45,11 +44,11 @@ console.log('策略：', usedStrategies);
       let cellFilled = false;
         for (let y = 0; y < 9; y++) {
           for (let x = 0; x < 9; x++) {
-              if ($userGrid[y][x] === 0 && result.finalGrid.getCandidatesSet(x, y).size === 1) {
+              if ($userGrid[y][x] === 0 && result.finalGrid.getCandidatesSet(y, x).size === 1) {
                 const pos = { x, y };
                 cursor.set(x, y); 
-                userGrid.set(pos, result.finalGrid.getCandidates(x, y)[0]);
-                console.log(`Solver filled cell at (${x}, ${y}) with ${result.finalGrid.getCandidates(x, y)[0]}`);
+                userGrid.set(pos, result.finalGrid.getCandidates(y, x)[0]);
+                console.log(`Solver filled cell at (${x}, ${y}) with ${result.finalGrid.getCandidates(y, x)[0]}`);
                 cellFilled = true;
                 break;
               }
