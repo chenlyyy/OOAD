@@ -48,7 +48,7 @@ console.log('策略：', usedStrategies);
                 const pos = { x, y };
                 cursor.set(x, y); 
                 userGrid.set(pos, result.finalGrid.getCandidates(y, x)[0]);
-                console.log(`Solver filled cell at (${x}, ${y}) with ${result.finalGrid.getCandidates(y, x)[0]}`);
+                console.log(`Solver filled cell at R${y+1}C${x+1} with ${result.finalGrid.getCandidates(y, x)[0]}`);
                 cellFilled = true;
                 break;
               }

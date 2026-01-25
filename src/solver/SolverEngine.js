@@ -15,6 +15,8 @@ export class SolverEngine {
         this.strategies = [
             new SimpleSolver(),
             new NakedGroupSolver(2, "Naked Pair"),
+            new NakedGroupSolver(3, "Naked Triple"),
+            new NakedGroupSolver(4, "Naked Quad"),
             new XWingSolver(),
         ];
     }

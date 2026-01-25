@@ -68,8 +68,7 @@ export class NakedGroupSolver extends BaseSolver {
         if (this.size === 2) {
             this.findPairs(grid, candidatesMap, unitCells, ops);
         } else {
-            // 实现 Triple / Quad 的通用逻辑，有时间再补充吧
-            // this.findGeneralTuple(...)
+            this.findGeneralTuples(grid, candidatesMap, unitCells, ops);
         }
     }
 
@@ -101,6 +100,56 @@ export class NakedGroupSolver extends BaseSolver {
                                 ops.push(new EliminationOp(cell.r, cell.c, val, this.name));
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+
+
+    findGeneralTuples(grid, potentialCells, allUnitCells, ops) {
+
+        const comboSize = this.size;
+        if (potentialCells.length < comboSize) return;
+
+        const combos = [];
+
+        const dfs = (start, path) => {
+            if (path.length === comboSize) {
+                combos.push([...path]);
+                return;
+            }
+            for (let i = start; i < potentialCells.length; i++) {
+                path.push(potentialCells[i]);
+                dfs(i + 1, path);
+                path.pop();
+            }
+        };
+
+        dfs(0, []);
+
+
+        for (const combo of combos) {
+            const union = new Set();
+            for (const item of combo) {
+                item.cands.forEach(v => union.add(v));
+            }
+
+
+            if (union.size !== comboSize) continue;
+
+            const unionValues = Array.from(union);
+            const lockedCells = new Set(combo.map(({ cell }) => `${cell.r},${cell.c}`));
+
+
+            for (const cell of allUnitCells) {
+
+                if (lockedCells.has(`${cell.r},${cell.c}`)) continue;
+
+
+                for (const val of unionValues) {
+                    if (grid.removeCandidate(cell.r, cell.c, val)) {
+                        ops.push(new EliminationOp(cell.r, cell.c, val, this.name));
                     }
                 }
             }

@@ -42,10 +42,9 @@ export class SolverTester {
 
             console.log(`\n--- 第 ${round} 轮执行 ---`);
             console.log(`策略生效: ${result.operations.length} 次`);
-            result.operations.slice(0, 3).forEach(op => {
+            result.operations.forEach(op => {
                 console.log(`  > ${op.strategy}: R${op.row+1}C${op.col+1} 删除 ${op.val}`);
             });
-            if (result.operations.length > 3) console.log("  ... (更多)");
 
             currentGrid = result.finalGrid;
             round++;
@@ -79,6 +78,29 @@ export class SolverTester {
                 }
             }
             matrix.push(rowSets);
+        }
+        for (let r = 0; r < 9; r++) {
+            for (let c = 0; c < 9; c++) {
+                const candidates = matrix[r][c];
+                if (candidates.size === 1) {
+                    const val = candidates.values().next().value;
+                    for (let k = 0; k < 9; k++) {
+                        if (k !== c) matrix[r][k].delete(val);
+                        if (k !== r) matrix[k][c].delete(val);
+                    }
+                    const startR = Math.floor(r / 3) * 3;
+                    const startC = Math.floor(c / 3) * 3;
+                    for (let i = 0; i < 3; i++) {
+                        for (let j = 0; j < 3; j++) {
+                            const targetR = startR + i;
+                            const targetC = startC + j;
+                            if (targetR !== r || targetC !== c) {
+                                matrix[targetR][targetC].delete(val);
+                            }
+                        }
+                    }
+                }
+            }
         }
         return new CandidateGrid(matrix);
     }
