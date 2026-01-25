@@ -24,7 +24,7 @@ function handleSolve() {
 
 
 const allOperations = result.operations.map(op => op.strategy);
-usedStrategies = [...new Set(allOperations)].sort();
+usedStrategies = [...new Set(allOperations)];
 console.log('策略：', usedStrategies);
 
  console.log(result);
