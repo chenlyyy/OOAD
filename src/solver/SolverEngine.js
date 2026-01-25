@@ -3,6 +3,7 @@ import { SolverResult } from './types.js';
 
 // Strategy imports
 import { SimpleSolver } from './strategies/SimpleSolver.js';
+import { HiddenSingleSolver } from './strategies/HiddenSingleSolver.js';
 import { NakedGroupSolver } from './strategies/NakedGroupSolver.js';
 import { HiddenGroupSolver } from './strategies/HiddenGroupSolver.js';
 import { XWingSolver } from './strategies/XWingSolver.js';
@@ -16,6 +17,7 @@ export class SolverEngine {
          */
         this.strategies = [
             new SimpleSolver(),
+            new HiddenSingleSolver(),
             new NakedGroupSolver(2, "Naked Pair"),
             new HiddenGroupSolver(2, "Hidden Pair"),
             new NakedGroupSolver(3, "Naked Triple"),
