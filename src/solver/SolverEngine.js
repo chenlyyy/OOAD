@@ -5,6 +5,7 @@ import { SolverResult } from './types.js';
 import { SimpleSolver } from './strategies/SimpleSolver.js';
 import { NakedGroupSolver } from './strategies/NakedGroupSolver.js';
 import { XWingSolver } from './strategies/XWingSolver.js';
+import { BowmanBingoSolver } from './strategies/BowmanBingoSolver.js';
 
 export class SolverEngine {
     constructor() {
@@ -18,6 +19,7 @@ export class SolverEngine {
             new NakedGroupSolver(3, "Naked Triple"),
             new NakedGroupSolver(4, "Naked Quad"),
             new XWingSolver(),
+            new BowmanBingoSolver(),
         ];
     }
 
