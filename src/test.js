@@ -4,43 +4,27 @@ console.log("=== 数独求解器测试开始 ===");
 
 import { SolverTester } from './solver/SolverTester.js';
 
-// simple
-const NakedGroupPuzzle = [
-    [5, 3, 0, 0, 7, 0, 0, 0, 0],
-    [6, 0, 0, 1, 9, 5, 0, 0, 0],
-    [0, 9, 8, 0, 0, 0, 0, 6, 0],
-    [8, 0, 0, 0, 6, 0, 0, 0, 3],
-    [4, 0, 0, 8, 0, 3, 0, 0, 1],
-    [7, 0, 0, 0, 2, 0, 0, 0, 6],
-    [0, 6, 0, 0, 0, 0, 2, 8, 0],
-    [0, 0, 0, 4, 1, 9, 0, 0, 5],
-    [0, 0, 0, 0, 8, 0, 0, 7, 9]
-];
-const NakedPairPuzzle = [
-    [4, 0, 0, 0, 0, 0, 9, 3, 8],
-    [0, 3, 2, 0, 9, 4, 1, 0, 0],
-    [0, 9, 5, 3, 0, 0, 2, 4, 0],
-    [3, 7, 0, 6, 0, 9, 0, 0, 4],
-    [5, 2, 9, 0, 0, 1, 6, 7, 3],
-    [6, 0, 4, 7, 0, 3, 0, 9, 0],
-    [9, 5, 7, 0, 0, 8, 3, 0, 0],
-    [0, 0, 3, 9, 0, 0, 4, 0, 0],
-    [2, 4, 0, 0, 3, 0, 7, 0, 9]
-];
 
-const xWingPuzzle = [
-    [1, 0, 0, 0, 0, 0, 5, 6, 9],
-    [4, 9, 2, 0, 5, 6, 1, 0, 8],
-    [0, 5, 6, 1, 0, 9, 2, 4, 0],
-    [0, 0, 9, 6, 4, 0, 8, 0, 1],
-    [0, 6, 4, 0, 1, 0, 0, 0, 0],
-    [2, 1, 8, 0, 3, 5, 6, 0, 4],
-    [0, 4, 0, 5, 0, 0, 0, 1, 6],
-    [9, 0, 5, 0, 6, 1, 4, 0, 2],
-    [6, 2, 1, 0, 0, 0, 0, 0, 5]
-];
+const puzzleCode = "020943715904000600750000040500480000200000453400352000042000081005004260090208504";
+
+function parsePuzzle(code) {
+    const grid = [];
+    for (let r = 0; r < 9; r++) {
+        const row = [];
+        for (let c = 0; c < 9; c++) {
+            const ch = code[r * 9 + c];
+            const val = ch === '0' ? 0 : parseInt(ch, 10);
+            row.push(val);
+        }
+        grid.push(row);
+    }
+    return grid;
+}
+
+const puzzle = parsePuzzle(puzzleCode);
+
 const tester = new SolverTester();
-const report = tester.runTest(xWingPuzzle);
+const report = tester.runTest(puzzle);
 
 console.log("\n=== 测试报告摘要 ===");
 console.log(`结果: ${report.status}`);
