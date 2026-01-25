@@ -17,12 +17,12 @@ export class SolverEngine {
         this.strategies = [
             new SimpleSolver(),
             new NakedGroupSolver(2, "Naked Pair"),
-            new NakedGroupSolver(3, "Naked Triple"),
-            new NakedGroupSolver(4, "Naked Quad"),
             new HiddenGroupSolver(2, "Hidden Pair"),
+            new NakedGroupSolver(3, "Naked Triple"),
             new HiddenGroupSolver(3, "Hidden Triple"),
-            new HiddenGroupSolver(4, "Hidden Quad"),
             new XWingSolver(),
+            new NakedGroupSolver(4, "Naked Quad"),
+            new HiddenGroupSolver(4, "Hidden Quad"),
             new BowmanBingoSolver(),
         ];
     }
