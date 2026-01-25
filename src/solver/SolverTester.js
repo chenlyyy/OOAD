@@ -22,7 +22,7 @@ export class SolverTester {
         console.log("=== 开始求解测试 ===");
         this._printGrid(currentGrid);
 
-        while (!currentGrid.isSolved()) {
+        while (!currentGrid.isStepped()) {
 
             const result = this.engine.runPipeline(currentGrid);
 
@@ -52,12 +52,12 @@ export class SolverTester {
         }
 
         console.timeEnd("SolverTimer");
-        console.log("\n=== 最终盘面 ===");
+        console.log("\n=== 下一步盘面 ===");
         this._printGrid(currentGrid);
 
         return {
-            success: currentGrid.isSolved(),
-            status: isStuck ? "STUCK" : "SOLVED",
+            success: currentGrid.isStepped(),
+            status: isStuck ? "STUCK" : "STEPPED",
             totalRounds: round - 1,
             totalOps: history.reduce((sum, h) => sum + h.opsCount, 0),
             history: history,
