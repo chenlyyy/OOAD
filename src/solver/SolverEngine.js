@@ -8,7 +8,7 @@ import { NakedGroupSolver } from './strategies/NakedGroupSolver.js';
 import { HiddenGroupSolver } from './strategies/HiddenGroupSolver.js';
 import { IntersectionSolver } from './strategies/IntersectionSolver.js';
 import { XWingSolver } from './strategies/XWingSolver.js';
-// import { BowmanBingoSolver } from './strategies/BowmanBingoSolver.js';
+import { BowmanBingoSolver } from './strategies/BowmanBingoSolver.js';
 
 export class SolverEngine {
     constructor() {
@@ -17,17 +17,17 @@ export class SolverEngine {
          * The order of the array determines the execution priority
          */
         this.strategies = [
-            // new SimpleSolver(),
-            // new HiddenSingleSolver(),
-            // new NakedGroupSolver(2, "Naked Pair"),
-            // new HiddenGroupSolver(2, "Hidden Pair"),
-            // new NakedGroupSolver(3, "Naked Triple"),
-            // new HiddenGroupSolver(3, "Hidden Triple"),
+            new SimpleSolver(),
+            new HiddenSingleSolver(),
+            new NakedGroupSolver(2, "Naked Pair"),
+            new HiddenGroupSolver(2, "Hidden Pair"),
             new IntersectionSolver(),
-            // new XWingSolver(),
-            // new NakedGroupSolver(4, "Naked Quad"),
-            // new HiddenGroupSolver(4, "Hidden Quad"),
-            // new BowmanBingoSolver(),
+            new NakedGroupSolver(3, "Naked Triple"),
+            new HiddenGroupSolver(3, "Hidden Triple"),
+            new XWingSolver(),
+            new NakedGroupSolver(4, "Naked Quad"),
+            new HiddenGroupSolver(4, "Hidden Quad"),
+            new BowmanBingoSolver(),
         ];
     }
 
