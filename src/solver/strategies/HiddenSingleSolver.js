@@ -1,4 +1,4 @@
-import { BaseSolver } from '../BaseSolver';
+import { BaseSolver } from '../BaseSolver.js';
 import { EliminationOp } from '../types.js';
 
 export class HiddenSingleSolver extends BaseSolver {
